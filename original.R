@@ -18,13 +18,10 @@ microbes <- loadByProduct(
   include.provisional = TRUE,
   progress = TRUE,
   check.size = FALSE,
-  token = Sys.getenv("eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2RhdGEubmVvbnNjaWVuY2Uub3JnLyIsImF1ZCI6Imh0dHBzOi8vZGF0YS5uZW9uc2NpZW5jZS5vcmcvYXBpL3YwLyIsImlhdCI6MTc5NjIzMjE2NiwiZXhwIjoxODI3NzY4MTY2LCJzdWIiOiJzdGVsbGEubmllZGVyYXVlckBjb2xvc3RhdGUuZWR1IiwiZW1haWwiOiJzdGVsbGEubmllZGVyYXVlckBjb2xvc3RhdGUuZWR1Iiwic2NvcGUiOiJyYXRlOnB1YmxpYyJ9.mMe2_t4GaX6FCcWHbRHJJ0GgTdSK-IYLnfn5dpTwJUuiYtbwnFni39wJQ84vAbpSgBhP3vR9XMcSqQ5QDT-jYQ")
-)
-
+  token = Sys.getenv("mytoken")
 names(microbes)
 
-token <- Sys.getenv("eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2RhdGEubmVvbnNjaWVuY2Uub3JnLyIsImF1ZCI6Imh0dHBzOi8vZGF0YS5uZW9uc2NpZW5jZS5vcmcvYXBpL3YwLyIsImlhdCI6MTc5NjIzMjE2NiwiZXhwIjoxODI3NzY4MTY2LCJzdWIiOiJzdGVsbGEubmllZGVyYXVlckBjb2xvc3RhdGUuZWR1IiwiZW1haWwiOiJzdGVsbGEubmllZGVyYXVlckBjb2xvc3RhdGUuZWR1Iiwic2NvcGUiOiJyYXRlOnB1YmxpYyJ9.mMe2_t4GaX6FCcWHbRHJJ0GgTdSK-IYLnfn5dpTwJUuiYtbwnFni39wJQ84vAbpSgBhP3vR9XMcSqQ5QDT-jYQ")
-
+token <- Sys.getenv("mytoken")
 nchar(token)
 install.packages("usethis")
 
