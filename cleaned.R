@@ -1,12 +1,12 @@
 library(tidyverse)
 library(vegan)
 
-# Load the raw NEON data
+
 microbes <- readRDS("niwot_microbes_raw.RDS")
-# Function to clean microbial data
+
 clean_microbes <- function(taxonomy, metadata, group) {
   
-  # Keep relevant sample metadata
+
   metadata_clean <- metadata %>%
     filter(sequenceCountQF == "OK") %>%
     select(
@@ -18,7 +18,7 @@ clean_microbes <- function(taxonomy, metadata, group) {
     ) %>%
     distinct(dnaSampleID, .keep_all = TRUE)
   
-  # Join taxonomy and metadata
+
   joined_data <- taxonomy %>%
     inner_join(metadata_clean, by = "dnaSampleID") %>%
     mutate(
@@ -27,7 +27,7 @@ clean_microbes <- function(taxonomy, metadata, group) {
     ) %>%
     filter(!is.na(individualCount))
   
-  # Taxonomic levels to include
+
   taxonomic_ranks <- c(
     "phylum",
     "class",
@@ -35,8 +35,7 @@ clean_microbes <- function(taxonomy, metadata, group) {
     "family",
     "genus"
   )
-  
-  # Convert taxonomic information to long format
+
   clean_data <- joined_data %>%
     pivot_longer(
       cols = all_of(taxonomic_ranks),
@@ -71,26 +70,26 @@ clean_microbes <- function(taxonomy, metadata, group) {
   
   return(clean_data)
 }
-# Clean bacterial data (16S)
+
 niwot_bacteria_clean <- clean_microbes(
   taxonomy = microbes$mct_soilPerSampleTaxonomy_16S,
   metadata = microbes$mct_soilSampleMetadata_16S,
   group = "Bacteria"
 )
 
-# Clean fungal data (ITS)
+
 niwot_fungi_clean <- clean_microbes(
   taxonomy = microbes$mct_soilPerSampleTaxonomy_ITS,
   metadata = microbes$mct_soilSampleMetadata_ITS,
   group = "Fungi"
 )
-# Inspect bacterial data
+
 head(niwot_bacteria_clean)
 
-# Inspect fungal data
+
 head(niwot_fungi_clean)
 
-# Check dimensions
+
 dim(niwot_bacteria_clean)
 dim(niwot_fungi_clean)
 unique(niwot_bacteria_clean$taxonomic_rank)
@@ -103,7 +102,7 @@ niwot_bacteria_clean %>%
     total_relative_abundance = sum(relative_abundance)
   ) %>%
   head()
-# Function to calculate diversity
+
 calculate_diversity <- function(clean_data) {
   
   clean_data %>%
@@ -140,19 +139,19 @@ niwot_diversity <- bind_rows(
 )
 
 head(niwot_diversity)
-# Save bacterial data
+
 saveRDS(
   niwot_bacteria_clean,
   "niwot_bacteria_clean.RDS"
 )
 
-# Save fungal data
+
 saveRDS(
   niwot_fungi_clean,
   "niwot_fungi_clean.RDS"
 )
 
-# Save combined diversity data
+
 saveRDS(
   niwot_diversity,
   "niwot_diversity.RDS"
